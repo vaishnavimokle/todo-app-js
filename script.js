@@ -14,6 +14,7 @@ function addTask() {
 
     const li = createTaskElement(taskText);
     taskList.appendChild(li);
+    updateCounter();
 
     saveTasks();
     taskInput.value = "";
@@ -21,15 +22,29 @@ function addTask() {
 
 function createTaskElement(taskText, completed = false) {
     const li = document.createElement("li");
-    li.textContent = taskText;
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
 
     if (completed) {
         li.classList.add("completed");
     }
 
-    li.onclick = function () {
+    span.onclick = function () {
         li.classList.toggle("completed");
         saveTasks();
+        updateCounter();
+    };
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "✏️";
+    editBtn.onclick = function (e) {
+        e.stopPropagation();
+        const newText = prompt("Edit task:", span.textContent);
+        if (newText !== null && newText.trim() !== "") {
+            span.textContent = newText.trim();
+            saveTasks();
+        }
     };
 
     const deleteBtn = document.createElement("button");
@@ -38,23 +53,28 @@ function createTaskElement(taskText, completed = false) {
         e.stopPropagation();
         li.remove();
         saveTasks();
+        updateCounter();
     };
 
+    li.appendChild(span);
+    li.appendChild(editBtn);
     li.appendChild(deleteBtn);
+
     return li;
 }
+
 
 function saveTasks() {
     const tasks = [];
     document.querySelectorAll("li").forEach(li => {
         tasks.push({
-            text: li.firstChild.textContent,
+            text: li.querySelector("span").textContent,
             completed: li.classList.contains("completed")
         });
     });
-
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
+
 
 function loadTasks() {
     const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -62,4 +82,12 @@ function loadTasks() {
         const li = createTaskElement(task.text, task.completed);
         taskList.appendChild(li);
     });
+    updateCounter();
 }
+function updateCounter() {
+    const total = document.querySelectorAll("li").length;
+    const completed = document.querySelectorAll(".completed").length;
+    document.getElementById("counter").textContent =
+        `Tasks: ${total} | Completed: ${completed}`;
+}
+
