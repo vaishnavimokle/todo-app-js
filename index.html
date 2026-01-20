@@ -10,6 +10,11 @@
     <div class="container">
         <h2>My To-Do List</h2>
         <p id="counter">Tasks: 0 | Completed: 0</p>
+        <div class="filters">
+        <button onclick="showAll()">All</button>
+        <button onclick="showCompleted()">Completed</button>
+        <button onclick="showPending()">Pending</button>
+    </div>
 
         <div class="input-box">
             <input type="text" id="taskInput" placeholder="Enter a task">

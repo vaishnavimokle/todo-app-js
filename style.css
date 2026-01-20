@@ -52,3 +52,20 @@ li.completed {
     text-decoration: line-through;
     color: gray;
 }
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.filters button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.filters button:hover {
+    opacity: 0.8;
+}

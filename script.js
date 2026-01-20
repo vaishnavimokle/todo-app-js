@@ -90,4 +90,22 @@ function updateCounter() {
     document.getElementById("counter").textContent =
         `Tasks: ${total} | Completed: ${completed}`;
 }
+function showAll() {
+    document.querySelectorAll("li").forEach(li => {
+        li.style.display = "flex";
+    });
+}
+
+function showCompleted() {
+    document.querySelectorAll("li").forEach(li => {
+        li.style.display = li.classList.contains("completed") ? "flex" : "none";
+    });
+}
+
+function showPending() {
+    document.querySelectorAll("li").forEach(li => {
+        li.style.display = !li.classList.contains("completed") ? "flex" : "none";
+    });
+}
+
 
